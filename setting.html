@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sozlamalar</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      user-select:none;
+    }
+
+    body{
+      font-family:"Segoe UI", Tahoma, sans-serif;
+      background:linear-gradient(135deg,#e3edf7,#ffffff);
+      padding:24px;
+      min-height:100vh;
+      transition:.4s;
+    }
+
+    body.dark{
+      background:linear-gradient(135deg,#0f172a,#1e293b);
+      color:white;
+    }
+
+    .container{
+      max-width:520px;
+      margin:0 auto;
+      padding:30px;
+      border-radius:24px;
+      background:rgba(255,255,255,0.8);
+      backdrop-filter:blur(18px);
+      box-shadow:0 8px 35px rgba(0,0,0,0.12);
+      animation:fade 0.5s ease;
+      transition:.4s;
+    }
+
+    body.dark .container{
+      background:rgba(255,255,255,0.06);
+      box-shadow:0 0 25px rgba(255,255,255,0.08);
+    }
+
+    @keyframes fade{
+      from{opacity:0; transform:translateY(20px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+
+    h2{
+      text-align:center;
+      margin-bottom:25px;
+      font-size:28px;
+      font-weight:700;
+      letter-spacing:1px;
+    }
+
+    .profile-section{
+      text-align:center;
+      margin-bottom:25px;
+      position:relative;
+    }
+
+    #pfp{
+      width:135px;
+      height:135px;
+      border-radius:50%;
+      object-fit:cover;
+      border:4px solid #bfc9d4;
+      transition:.3s;
+      box-shadow:0 0 22px rgba(0,124,255,0.35);
+    }
+
+    #pfp:hover{
+      transform:scale(1.08);
+      box-shadow:0 0 28px rgba(0,124,255,0.55);
+    }
+
+    .status{
+      position:absolute;
+      right:140px;
+      top:100px;
+      width:20px;
+      height:20px;
+      background:#48bb78;
+      border-radius:50%;
+      border:3px solid white;
+      animation:pulse 1.5s infinite;
+    }
+
+    @keyframes pulse{
+      0%{transform:scale(1);}
+      50%{transform:scale(1.25);}
+      100%{transform:scale(1);}
+    }
+
+    .input-group{
+      margin-bottom:15px;
+    }
+
+    .input-group input{
+      width:100%;
+      padding:13px 16px;
+      border-radius:14px;
+      border:1px solid #cdd5e0;
+      font-size:16px;
+      transition:.3s;
+    }
+
+    .input-group input:focus{
+      border-color:#4299e1;
+      box-shadow:0 0 0 3px rgba(66,153,225,0.35);
+      outline:none;
+    }
+
+    button{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:14px;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+      transition:.3s;
+      margin-top:12px;
+    }
+
+    #save-btn{
+      background:#38a169;
+      color:white;
+    }
+
+    #save-btn:hover{
+      background:#2f855a;
+      box-shadow:0 0 15px rgba(47,133,90,0.6);
+    }
+
+    #logout-btn{
+      background:#e53e3e;
+      color:white;
+    }
+
+    #logout-btn:hover{
+      background:#c53030;
+      box-shadow:0 0 15px rgba(197,48,48,0.6);
+    }
+
+    #theme-btn{
+      background:#4299e1;
+      color:white;
+    }
+
+    #theme-btn:hover{
+      background:#3182ce;
+      box-shadow:0 0 15px rgba(49,130,206,0.6);
+    }
+
+    #orders-btn{
+      background:#805ad5;
+      color:white;
+      margin-top:18px;
+    }
+
+    #orders-btn:hover{
+      background:#6b46c1;
+      box-shadow:0 0 15px rgba(123,97,255,0.6);
+    }
+
+    #error-btn{
+      background:#f59e0b;
+      color:white;
+      margin-top:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+    }
+
+    #error-btn:hover{
+      background:#d97706;
+      box-shadow:0 0 15px rgba(245,158,11,0.6);
+    }
+
+    #notify{
+      position:fixed;
+      top:20px;
+      right:-300px;
+      background:#38a169;
+      color:white;
+      padding:15px 22px;
+      border-radius:14px;
+      transition:.5s;
+      font-size:16px;
+    }
+
+    #previewName{
+      text-align:center;
+      font-size:19px;
+      font-weight:600;
+      margin-bottom:10px;
+      color:#4a5568;
+    }
+    body.dark #previewName{
+      color:white;
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="notify">Ma'lumotlar saqlandi! ✅</div>
+
+<div class="container">
+  <h2>Profil Sozlamalari</h2>
+
+  <p id="previewName"></p>
+
+  <div class="profile-section">
+    <span class="status"></span>
+    <img id="pfp" alt="Profil rasmi">
+    <input type="file" id="file" accept="image/*">
+  </div>
+
+  <div class="input-group">
+    <input id="nm" type="text" placeholder="Ismingiz" onkeyup="livePreview()">
+  </div>
+
+  <div class="input-group">
+    <input id="lnm" type="text" placeholder="Familiyangiz">
+  </div>
+
+  <button id="save-btn" onclick="save()">Saqlash</button>
+  <button id="logout-btn" onclick="logout()">Chiqish</button>
+  <button id="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+  <button id="orders-btn" onclick="goOrders()">📦 Buyurtmalar Tarixi</button>
+  
+  <!-- YANGI: XATOLIK TUGMASI -->
+  <button id="error-btn" onclick="goError()">
+    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+    </svg>
+    Xatolik topdingizmi?
+  </button>
+
+</div>
+
+<script>
+window.onload = () => {
+  document.getElementById("nm").value = localStorage.getItem("userName") || "";
+  document.getElementById("lnm").value = localStorage.getItem("userLast") || "";
+  document.getElementById("pfp").src = localStorage.getItem("userPhoto") || "https://via.placeholder.com/120";
+  livePreview();
+
+  if(localStorage.getItem("theme")==="dark"){
+    document.body.classList.add("dark");
+  }
+};
+
+function livePreview(){
+  let name = document.getElementById("nm").value.trim();
+  document.getElementById("previewName").innerText = name ? "👤 " + name : "";
+}
+
+document.getElementById("file").addEventListener("change", e => {
+  let file = e.target.files[0];
+  if(file){
+    let reader = new FileReader();
+    reader.onload = ev=>{
+      document.getElementById("pfp").src = ev.target.result;
+      localStorage.setItem("userPhoto", ev.target.result);
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+function save(){
+  let name = document.getElementById("nm").value.trim();
+  let last = document.getElementById("lnm").value.trim();
+
+  if(!name){
+    alert("Iltimos, ismingizni kiriting.");
+    return;
+  }
+
+  localStorage.setItem("userName", name);
+  localStorage.setItem("userLast", last);
+
+  let n = document.getElementById("notify");
+  n.style.right = "20px";
+  setTimeout(()=> n.style.right = "-300px", 2000);
+}
+
+function logout(){
+  if(confirm("Chiqishni xohlaysizmi?")){
+    localStorage.clear();
+    window.location.href = "market.html";
+  }
+}
+
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+  localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+}
+
+function goOrders(){
+  window.location.href = "orders.html";
+}
+
+function goError(){
+  window.location.href = "xato.html";
+}
+</script>
+
+</body>
+</html>

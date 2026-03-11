@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xatolik xabar berish — GoldShop</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      max-width: 600px;
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      padding: 40px;
+      animation: slideUp 0.5s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .header-icon {
+      font-size: 64px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 28px;
+      color: #1f2937;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #6b7280;
+      font-size: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 15px;
+      transition: all 0.2s;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #7000ff;
+      box-shadow: 0 0 0 3px rgba(112,0,255,0.1);
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+      font-family: inherit;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 16px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 12px rgba(112,0,255,0.3);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(112,0,255,0.4);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 24px;
+      color: #6b7280;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: #7000ff;
+    }
+
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+
+    .success-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+    }
+
+    .error-alert {
+      background: #fee2e2;
+      border: 2px solid #ef4444;
+      color: #991b1b;
+      padding: 16px;
+      border-radius: 10px;
+      margin-bottom: 24px;
+      display: none;
+    }
+
+    .error-alert.show {
+      display: block;
+      animation: shake 0.5s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div id="formSection">
+      <div class="header">
+        <div class="header-icon">⚠️</div>
+        <h1>Xatolik xabar berish</h1>
+        <p class="subtitle">Muammoni batafsil tavsiflang, biz tezda hal qilamiz</p>
+      </div>
+
+      <div id="errorAlert" class="error-alert">
+        <strong>⚠️ Xatolik!</strong>
+        <p id="errorMessage"></p>
+      </div>
+
+      <form id="errorForm">
+        <div class="form-group">
+          <label for="name">Ismingiz *</label>
+          <input type="text" id="name" required placeholder="Ismingizni kiriting" />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Telefon raqam</label>
+          <input type="tel" id="phone" placeholder="+998 90 123 45 67" />
+        </div>
+
+        <div class="form-group">
+          <label for="errorType">Xatolik turi *</label>
+          <input type="text" id="errorType" required placeholder="Masalan: Mahsulot kelmadi" />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Xatolik tavsifi *</label>
+          <textarea id="description" required placeholder="Xatolikni batafsil tavsiflang..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">
+          📤 Xabar yuborish
+        </button>
+      </form>
+
+      <a href="market.html" class="back-link">← Bosh sahifaga qaytish</a>
+    </div>
+
+    <div id="successSection" class="success-message">
+      <div class="success-icon">✅</div>
+      <h2 style="color: #10b981; margin-bottom: 16px;">Muvaffaqiyatli yuborildi!</h2>
+      <p style="color: #6b7280; margin-bottom: 24px;">Xabaringiz qabul qilindi. Tez orada aloqaga chiqamiz.</p>
+      <button onclick="window.location.href='market.html'" style="background: #7000ff; color: white; border: none; padding: 12px 32px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer;">
+        Bosh sahifaga qaytish
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ====== TELEGRAM BOT SOZLAMALARI ======
+    const TELEGRAM_BOT_TOKEN = "8335112954:AAFSaM-4weSTacIafZxM-gxOwlHS_it0KX0";
+    const TELEGRAM_CHAT_ID = "6774013903";
+    // ======================================
+
+    function showError(message) {
+      const errorAlert = document.getElementById('errorAlert');
+      const errorMessage = document.getElementById('errorMessage');
+      errorMessage.textContent = message;
+      errorAlert.classList.add('show');
+      
+      setTimeout(() => {
+        errorAlert.classList.remove('show');
+      }, 5000);
+    }
+
+    // Telegram botga xabar yuborish
+    async function sendToTelegram(message) {
+      const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+      
+      try {
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: message,
+            parse_mode: 'HTML'
+          })
+        });
+
+        const data = await response.json();
+        
+        if (!data.ok) {
+          console.error('Telegram API xatosi:', data);
+          throw new Error(data.description || 'Telegram API xatosi');
+        }
+
+        return true;
+      } catch (error) {
+        console.error('Xabar yuborishda xatolik:', error);
+        throw error;
+      }
+    }
+
+    // Formani yuborish
+    document.getElementById('errorForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('submitBtn');
+      const originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = '⏳ Yuborilmoqda...';
+
+      try {
+        const name = document.getElementById('name').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const errorType = document.getElementById('errorType').value.trim();
+        const description = document.getElementById('description').value.trim();
+
+        // Xabar matnini tayyorlash
+        const message = `
+🚨 <b>Yangi xatolik xabari!</b>
+
+👤 <b>Ism:</b> ${name}
+${phone ? `📞 <b>Telefon:</b> ${phone}` : ''}
+⚠️ <b>Xatolik turi:</b> ${errorType}
+
+📝 <b>Tavsif:</b>
+${description}
+
+⏰ <b>Vaqt:</b> ${new Date().toLocaleString('uz-UZ', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit'
+})}
+        `.trim();
+
+        // Telegram botga yuborish
+        await sendToTelegram(message);
+
+        // Muvaffaqiyatli yuborildi
+        document.getElementById('formSection').style.display = 'none';
+        document.getElementById('successSection').classList.add('show');
+
+      } catch (error) {
+        // Xatolik yuz berdi
+        showError('Xabar yuborishda xatolik yuz berdi. Iltimos, qaytadan urinib ko\'ring yoki to\'g\'ridan-to\'g\'ri bog\'laning.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    });
+  </script>
+
+</body>
+</html>

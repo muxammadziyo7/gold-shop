@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sevimlilar - GoldShop</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: #f4f5f9;
+      min-height: 100vh;
+    }
+
+    .header {
+      background: white;
+      padding: 16px 0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .back-btn {
+      background: #f3f4f6;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .back-btn:hover {
+      background: #e5e7eb;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #7000ff;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+
+    .page-header {
+      margin-bottom: 32px;
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .page-subtitle {
+      color: #6b7280;
+      font-size: 15px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      position: relative;
+    }
+
+    .product-card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      transform: translateY(-4px);
+    }
+
+    .product-image {
+      position: relative;
+      width: 100%;
+      height: 240px;
+      background: #f9fafb;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.1);
+    }
+
+    .remove-wishlist {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      background: rgba(255,255,255,0.95);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: all 0.2s;
+      color: #ef4444;
+    }
+
+    .remove-wishlist:hover {
+      background: #ef4444;
+      color: white;
+      transform: scale(1.1);
+    }
+
+    .product-info {
+      padding: 16px;
+    }
+
+    .product-category {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+
+    .product-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: #1f2937;
+      margin-bottom: 12px;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 42px;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .product-price {
+      font-size: 20px;
+      font-weight: 700;
+      color: #7000ff;
+    }
+
+    .add-to-cart-btn {
+      background: #7000ff;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .add-to-cart-btn:hover {
+      background: #5f00d9;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      background: white;
+      border-radius: 12px;
+    }
+
+    .empty-state svg {
+      width: 80px;
+      height: 80px;
+      color: #d1d5db;
+      margin-bottom: 16px;
+    }
+
+    .empty-state h2 {
+      font-size: 24px;
+      color: #1f2937;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      color: #6b7280;
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      background: #7000ff;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #5f00d9;
+    }
+
+    @media (max-width: 768px) {
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+      }
+      .product-image {
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-content">
+      <button class="back-btn" onclick="window.location.href='market.html'">
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+      </button>
+      <a href="market.html" class="logo">
+        <span style="background: #7000ff; color: white; width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center;">G</span>
+        Gold-Shop
+      </a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="page-header">
+      <h1 class="page-title">
+        <span>❤️</span>
+        Sevimlilar
+      </h1>
+      <p class="page-subtitle">Sizning yoqtirgan mahsulotlaringiz</p>
+    </div>
+
+    <div id="wishlistContent" class="products-grid"></div>
+  </div>
+
+  <script>
+    let wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+    let allProducts = [];
+
+    async function loadWishlist() {
+      if (wishlist.length === 0) {
+        showEmptyState();
+        return;
+      }
+
+      try {
+        const response = await fetch("https://fakestoreapi.com/products");
+        allProducts = await response.json();
+        renderWishlist();
+      } catch (e) {
+        console.error("Xatolik:", e);
+        allProducts = [
+          {id:1,title:"Premium Wireless Headphones",price:299,image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400",category:"Elektronika"},
+          {id:2,title:"Smart Watch Pro",price:399,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400",category:"Soatlar"},
+          {id:3,title:"Modern Backpack",price:89,image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400",category:"Sumkalar"}
+        ];
+        renderWishlist();
+      }
+    }
+
+    function renderWishlist() {
+      const container = document.getElementById('wishlistContent');
+      container.innerHTML = '';
+
+      const wishlistProducts = allProducts.filter(p => wishlist.includes(p.id));
+
+      if (wishlistProducts.length === 0) {
+        showEmptyState();
+        return;
+      }
+
+      wishlistProducts.forEach(product => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <div class="product-image" onclick="window.location.href='product.html?id=${product.id}'">
+            <img src="${product.image}" alt="${product.title}" 
+              onerror="this.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400'" />
+            <button class="remove-wishlist" onclick="event.stopPropagation(); removeFromWishlist(${product.id})">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M6 18L18 6M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+          <div class="product-info">
+            <div class="product-category">${product.category}</div>
+            <div class="product-title">${product.title}</div>
+            <div class="product-footer">
+              <div class="product-price">$${product.price}</div>
+              <button class="add-to-cart-btn" onclick="addToCart(${product.id})">
+                Savatga
+              </button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function removeFromWishlist(id) {
+      wishlist = wishlist.filter(itemId => itemId !== id);
+      localStorage.setItem('wishlist', JSON.stringify(wishlist));
+      renderWishlist();
+    }
+
+    function addToCart(id) {
+      let cartData = JSON.parse(localStorage.getItem('cartData') || '{}');
+      if (!cartData[id]) {
+        cartData[id] = 1;
+      } else {
+        cartData[id] += 1;
+      }
+      localStorage.setItem('cartData', JSON.stringify(cartData));
+      alert('Savatga qo\'shildi!');
+    }
+
+    function showEmptyState() {
+      document.getElementById('wishlistContent').innerHTML = `
+        <div class="empty-state" style="grid-column: 1 / -1;">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+              d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+          </svg>
+          <h2>Sevimlilar bo'sh</h2>
+          <p>Hali yoqtirgan mahsulotlar yo'q</p>
+          <button class="btn-primary" onclick="window.location.href='market.html'">
+            Mahsulotlarni ko'rish
+          </button>
+        </div>
+      `;
+    }
+
+    loadWishlist();
+  </script>
+
+</body>
+</html>

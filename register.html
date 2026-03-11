@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoldShop — Ro'yxatdan o'tish</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+
+      /* 🔥 BU YERGA FAQAT BACKGROUND RASMI QOLDI */
+      background-image: url("./img/bg-image.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      font-family: "Segoe UI", system-ui, sans-serif;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated decorative golden lighting */
+    body::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(0,0,0,0.4), rgba(0,0,0,0.55));
+      z-index: 0;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(15px);
+      width: 100%;
+      max-width: 420px;
+      padding: 50px 40px;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      z-index: 1;
+      animation: slideUp 0.6s ease-out;
+
+      /* 🔥 O'zgartirish: O'ng tomondan biroz masofa qoldirish (ixtiyoriy) */
+        margin-left: 79%;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .logo-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #d4a017, #ffd700);
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 30px rgba(212,160,23,0.4);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.06); }
+    }
+
+    .box h2 {
+      text-align: center;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #d4a017, #ffd700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+      font-size: 32px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #64748b;
+      font-size: 15px;
+      margin-bottom: 32px;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .input-group label {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 15px;
+      pointer-events: none;
+      transition: 0.3s ease;
+      background: white;
+      padding: 0 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 16px 18px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 16px;
+      background: white;
+      transition: 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #d4a017;
+      box-shadow: 0 0 0 4px rgba(212,160,23,0.2);
+      outline: none;
+    }
+
+    input:focus + label,
+    input:not(:placeholder-shown) + label {
+      top: -3px;
+      font-size: 12px;
+      color: #d4a017;
+      font-weight: 600;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 8px;
+      padding: 16px;
+      background: linear-gradient(135deg, #d4a017, #ffd700);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      color: white;
+      font-size: 17px;
+      font-weight: 700;
+      transition: 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(212,160,23,0.45);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .footer-text {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 13px;
+      z-index: 1;
+    }
+
+    .login-link {
+      color: #64748b;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .login-link:hover {
+      color: #d4a017;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <div class="logo">
+      <div class="logo-icon">✨</div>
+      <h2>Ro'yxatdan O'tish</h2>
+      <p class="subtitle">Yangi hisob yaratish</p>
+    </div>
+
+    <form id="registerForm">
+      <div class="input-group">
+        <input id="registerId" placeholder=" " autocomplete="new-username" />
+        <label>Foydalanuvchi ID (Login)</label>
+      </div>
+
+      <div class="input-group">
+        <input type="password" id="registerPass" placeholder=" " autocomplete="new-password" />
+        <label>Parol</label>
+      </div>
+
+      <div class="input-group">
+        <input type="password" id="confirmPass" placeholder=" " autocomplete="new-password" />
+        <label>Parolni Tasdiqlash</label>
+      </div>
+
+      <button type="submit"><span>Hisob Yaratish →</span></button>
+    </form>
+
+    <p class="footer-text">
+      Hisobingiz bormi?
+      <a class="login-link" href="login.html">Kirish</a>
+    </p>
+  </div>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const id = registerId.value.trim();
+      const pass = registerPass.value.trim();
+      const confirm = confirmPass.value.trim();
+
+      if (!id || !pass || !confirm) return alert("Barcha maydonlarni to'ldiring!");
+      if (pass.length < 6) return alert("Parol kamida 6 belgidan iborat bo'lishi kerak!");
+      if (pass !== confirm) return alert("Parollar mos kelmayapti!");
+
+      let users = JSON.parse(localStorage.getItem("goldshop_users") || "{}");
+
+      if (users[id]) return alert("Bu ID allaqachon mavjud, boshqasini tanlang.");
+
+      users[id] = { password: pass };
+      localStorage.setItem("goldshop_users", JSON.stringify(users));
+
+      alert("Muvaffaqiyatli ro‘yxatdan o‘tdingiz!");
+      window.location.href = "login.html";
+    });
+  </script>
+
+</body>
+</html>
